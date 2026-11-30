@@ -117,6 +117,7 @@ const zh: Messages = {
     tagSystemError: "系统异常",
     humanAlertTitle: "「协查中」事件需要您处理",
     humanAlertBody: "请打开人工协查用白话回复；详见使用指南。",
+    emptyTitle: "暂无事件",
     status: {
       pending_review: "待调查",
       investigating: "调查中",

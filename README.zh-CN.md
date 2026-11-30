@@ -78,13 +78,15 @@ docker compose up -d --build
 | http://127.0.0.1/ （或 `.env` 中 `HTTP_PORT`） | 控制台（nginx） |
 | 容器内 `/health` | 应返回 `edition=community` |
 
-默认管理员见 `.env` 的 `ADMIN_INITIAL_PASSWORD`（示例为 `changeme`）。登录后建议：
+默认管理员见 `.env` 的 `ADMIN_INITIAL_PASSWORD`（`.env.example` 为本地示例 `changeme`）。**对外部署 / 演示给外人必须改成强随机口令**，并修改 `POSTGRES_PASSWORD`、`API_KEY`、`JWT_SECRET`。详见 [`docs/deploy/install-trust.md`](docs/deploy/install-trust.md)。
+
+登录后建议：
 
 1. **设置 → 手动运行流水线**：入库 → 初筛 → 聚合  
 2. **事件队列** 确认已生成 Event  
 3. **技能库** 浏览 Playbooks / ATT&CK 覆盖  
 
-语言：右上角 **EN | 中文**。
+语言：右上角 **EN | 中文**。宣传与一页纸见 [`docs/marketing/`](docs/marketing/)。
 
 ### 本地开发（可选）
 

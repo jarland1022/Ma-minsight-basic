@@ -233,6 +233,24 @@ body,
   white-space: nowrap;
 }
 
+/* Events queue: keep title readable; do not force per-char wrap */
+.ms-events-page .ms-events-table .ant-table-cell {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.ms-events-page .ms-events-table .ms-events-title-link {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ms-events-page .ms-events-table .ms-events-title-link .ant-typography {
+  display: block;
+  max-width: 100%;
+  margin-bottom: 0;
+}
+
 .ms-chip {
   font-size: 0.75rem;
   background: rgba(255, 255, 255, 0.12);

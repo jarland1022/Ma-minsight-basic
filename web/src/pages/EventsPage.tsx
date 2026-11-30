@@ -1,4 +1,4 @@
-import { Alert, Space, Table, Tabs, Tag, Typography } from "antd";
+import { Alert, Empty, Space, Table, Tabs, Tag, Typography } from "antd";
 import type { TableColumnsType, TableProps } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -88,11 +88,21 @@ function EventsTable({ status }: { status: string }) {
     {
       title: t("events.colEvent"),
       dataIndex: "title",
-      render: (v, row) => <Link to={`/events/${row.id}`}>{v || row.id}</Link>,
+      width: 240,
+      ellipsis: { showTitle: false },
+      render: (v, row) => {
+        const label = String(v || row.id);
+        return (
+          <Link to={`/events/${row.id}`} className="ms-events-title-link">
+            <Typography.Text ellipsis={{ tooltip: label }}>{label}</Typography.Text>
+          </Link>
+        );
+      },
     },
     {
       title: t("events.colStatus"),
       dataIndex: "status",
+      width: 140,
       render: (v, row) => (
         <Space size={4} wrap>
           <Tag color={v === "human_pending" ? "orange" : undefined} title={EVENT_STATUS_GUIDE[v]}>
@@ -111,6 +121,7 @@ function EventsTable({ status }: { status: string }) {
       title: t("events.colRisk"),
       dataIndex: "risk_score",
       key: "risk_score",
+      width: 88,
       sorter: true,
       sortOrder: toAntSortOrder(sortBy, "risk_score", sortOrder),
     },
@@ -118,16 +129,18 @@ function EventsTable({ status }: { status: string }) {
       title: t("events.colPriority"),
       dataIndex: "queue_priority",
       key: "queue_priority",
+      width: 96,
       sorter: true,
       sortOrder: toAntSortOrder(sortBy, "queue_priority", sortOrder),
     },
-    { title: t("events.colAlerts"), dataIndex: "alert_count" },
+    { title: t("events.colAlerts"), dataIndex: "alert_count", width: 72 },
     ...(showHumanReviewMeta
       ? [
           {
             title: t("events.colLastInvestigation"),
             dataIndex: "investigation_finished_at",
             key: "investigation_finished_at",
+            width: 160,
             sorter: true,
             sortOrder: toAntSortOrder(sortBy, "investigation_finished_at", sortOrder),
             render: (v: string | null | undefined) => formatDateTime(v),
@@ -136,6 +149,7 @@ function EventsTable({ status }: { status: string }) {
             title: t("events.colHumanSent"),
             dataIndex: "human_review_sent_at",
             key: "human_review_sent_at",
+            width: 160,
             sorter: true,
             sortOrder: toAntSortOrder(sortBy, "human_review_sent_at", sortOrder),
             render: (v: string | null | undefined) => formatDateTime(v),
@@ -143,12 +157,13 @@ function EventsTable({ status }: { status: string }) {
           {
             title: t("events.colHumanQuestion"),
             dataIndex: "human_review_question",
+            width: 240,
             ellipsis: true,
             render: (v: string | null | undefined) =>
               v ? (
                 <Typography.Text
                   type={isSystemReviewQuestion(v) ? "danger" : undefined}
-                  style={{ maxWidth: 280 }}
+                  style={{ maxWidth: "100%" }}
                   ellipsis={{ tooltip: v }}
                 >
                   {v}
@@ -165,23 +180,60 @@ function EventsTable({ status }: { status: string }) {
             title: t("events.colConcludedAt"),
             dataIndex: "concluded_at",
             key: "concluded_at",
+            width: 160,
             sorter: true,
             sortOrder: toAntSortOrder(sortBy, "concluded_at", sortOrder),
             render: (v: string | null | undefined) => formatDateTime(v),
           },
         ]
       : []),
-    { title: t("events.colHost"), dataIndex: "aggregate_host_name" },
-    { title: t("events.colUser"), dataIndex: "aggregate_user_name" },
+    {
+      title: t("events.colHost"),
+      dataIndex: "aggregate_host_name",
+      width: 140,
+      ellipsis: true,
+      render: (v: string | null | undefined) =>
+        v ? (
+          <Typography.Text ellipsis={{ tooltip: v }} style={{ maxWidth: "100%" }}>
+            {v}
+          </Typography.Text>
+        ) : (
+          "—"
+        ),
+    },
+    {
+      title: t("events.colUser"),
+      dataIndex: "aggregate_user_name",
+      width: 120,
+      ellipsis: true,
+      render: (v: string | null | undefined) =>
+        v ? (
+          <Typography.Text ellipsis={{ tooltip: v }} style={{ maxWidth: "100%" }}>
+            {v}
+          </Typography.Text>
+        ) : (
+          "—"
+        ),
+    },
   ];
+
+  // Prefer horizontal scroll over crushing the title column (esp. human_pending).
+  const scrollX = showHumanReviewMeta ? 1480 : showConcludedAt ? 1120 : 980;
 
   return (
     <Table<EventRow>
+      className="ms-events-table"
       loading={isLoading}
       rowKey="id"
       dataSource={data?.items ?? []}
       onChange={handleTableChange}
       columns={columns}
+      scroll={{ x: scrollX }}
+      locale={{
+        emptyText: (
+          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t("events.emptyTitle")} />
+        ),
+      }}
     />
   );
 }
@@ -197,7 +249,7 @@ export default function EventsPage() {
   ];
 
   return (
-    <>
+    <div className="ms-events-page">
       <UserGuidePanel guide={PAGE_GUIDES.events} />
       <Alert
         type="warning"
@@ -224,6 +276,6 @@ export default function EventsPage() {
           children: <EventsTable status={tab.key} />,
         }))}
       />
-    </>
+    </div>
   );
 }

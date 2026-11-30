@@ -77,7 +77,9 @@ docker compose up -d --build
 | http://127.0.0.1/ (or `HTTP_PORT` in `.env`) | Web console (nginx) |
 | App `/health` | Should report `edition=community` |
 
-Default admin password comes from `ADMIN_INITIAL_PASSWORD` in `.env` (example: `changeme`). After login:
+Default admin password comes from `ADMIN_INITIAL_PASSWORD` in `.env` (`.env.example` uses `changeme` for **local labs only**). Change it for any shared or internet-facing deploy, along with `POSTGRES_PASSWORD`, `API_KEY`, and `JWT_SECRET`. See [`docs/deploy/install-trust.md`](docs/deploy/install-trust.md).
+
+After login:
 
 1. **Settings → Run pipelines manually**: ingest → triage → aggregate  
 2. Open **Events** and confirm Event rows appear  

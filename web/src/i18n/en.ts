@@ -117,6 +117,7 @@ const en: Messages = {
     tagSystemError: "System error",
     humanAlertTitle: "Events in human review need your input",
     humanAlertBody: "Open Human review and reply in plain language. See the User guide for examples.",
+    emptyTitle: "No events",
     status: {
       pending_review: "Pending review",
       investigating: "Investigating",
