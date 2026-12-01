@@ -129,8 +129,7 @@ LICENSE / NOTICE     # Apache-2.0
 - [`docs/i18n.md`](docs/i18n.md) — Console language (EN default / 中文)  
 - [`docs/article-siem-minsight.md`](docs/article-siem-minsight.md) — Chinese launch article  
 - [`docs/video-prompts-xiaohongshu-douyin.md`](docs/video-prompts-xiaohongshu-douyin.md) — CN/EN short-video prompts  
-- [`docs/marketing/overseas/`](docs/marketing/overseas/) — **LinkedIn / Upwork / overseas GTM**  
-- [`docs/marketing/landing.html`](docs/marketing/landing.html) · [`docs/marketing/GITHUB_PAGES.md`](docs/marketing/GITHUB_PAGES.md) — **English landing → GitHub Pages**  
+- [`docs/deploy/install-trust.md`](docs/deploy/install-trust.md) — install trust notes  
 - [Ma-WAF Community](https://github.com/jarland1022/Ma-waf-basic) — open-source WAF  
 
 ## License

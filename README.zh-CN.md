@@ -86,7 +86,7 @@ docker compose up -d --build
 2. **事件队列** 确认已生成 Event  
 3. **技能库** 浏览 Playbooks / ATT&CK 覆盖  
 
-语言：右上角 **EN | 中文**。宣传与一页纸见 [`docs/marketing/`](docs/marketing/)。
+语言：右上角 **EN | 中文**。
 
 ### 本地开发（可选）
 
@@ -114,8 +114,8 @@ cd web && npm install && npm run dev
 - [`docs/community-vs-pro.zh-CN.md`](docs/community-vs-pro.zh-CN.md) — 能力与定价对照  
 - [`docs/i18n.md`](docs/i18n.md) — 控制台语言说明  
 - [`docs/article-siem-minsight.md`](docs/article-siem-minsight.md) — 介绍文章  
-- [`docs/marketing/overseas/`](docs/marketing/overseas/) — **LinkedIn / Upwork 海外获客包**（对标 Ma-WAF；先看 `next-actions.md`）  
-- [`docs/marketing/landing.html`](docs/marketing/landing.html) · [`docs/marketing/GITHUB_PAGES.md`](docs/marketing/GITHUB_PAGES.md) — **英文落地页 → GitHub Pages**  
+- [`docs/video-prompts-xiaohongshu-douyin.md`](docs/video-prompts-xiaohongshu-douyin.md) — 短视频提示词  
+- [`docs/deploy/install-trust.md`](docs/deploy/install-trust.md) — 信任安装口径  
 - [Ma-WAF Community](https://github.com/jarland1022/Ma-waf-basic) — 开源 WAF 社区版  
 
 ## 许可
